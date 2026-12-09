@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Financial Controller: melihat tarif peran, biaya (PV/EV/AC) dan laporan A-EVM -->
+    <record id="group_evm_finance" model="res.groups">
+        <field name="name">Agile-EVM: Financial Controller</field>
+    </record>
+
+    <!-- Project Manager / Scrum Master: mengelola Sprint, task, alokasi; mencakup hak Financial Controller -->
+    <record id="group_evm_manager" model="res.groups">
+        <field name="name">Agile-EVM: Project Manager</field>
+        <field name="implied_ids" eval="[
+            (4, ref('agile_evm.group_evm_finance')),
+            (4, ref('project.group_project_manager')),
+            (4, ref('hr_timesheet.group_timesheet_manager')),
+        ]"/>
+    </record>
+
+    <!-- Administrator otomatis memiliki hak Project Manager Agile-EVM -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('agile_evm.group_evm_manager'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================ Role = Job Position ============================ -->
+    <record id="view_hr_job_form_agile_evm" model="ir.ui.view">
+        <field name="name">hr.job.form.agile.evm</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Agile-EVM (multi-role costing)">
+                    <field name="evm_hourly_rate" groups="agile_evm.group_evm_finance"/>
+                    <field name="evm_capacity_hours"/>
+                    <field name="evm_headcount"/>
+                    <button name="action_apply_rate_to_employees" type="object"
+                            string="Terapkan tarif ke profil karyawan"
+                            groups="agile_evm.group_evm_manager"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================ Sprint ============================ -->
+    <record id="view_evm_sprint_list" model="ir.ui.view">
+        <field name="name">agile.evm.sprint.list</field>
+        <field name="model">agile.evm.sprint</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="project_id"/>
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_evm_sprint_form" model="ir.ui.view">
+        <field name="name">agile.evm.sprint.form</field>
+        <field name="model">agile.evm.sprint</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <field name="task_ids" readonly="1">
+                        <list>
+                            <field name="task_code"/>
+                            <field name="name"/>
+                            <field name="story_points"/>
+                            <field name="allocated_hours"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_evm_sprint" model="ir.actions.act_window">
+        <field name="name">Sprint</field>
+        <field name="res_model">agile.evm.sprint</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ============================ Task ============================ -->
+    <record id="view_task_form_agile_evm" model="ir.ui.view">
+        <field name="name">project.task.form.agile.evm</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="agile_evm" string="Agile-EVM">
+                    <div class="alert alert-warning" role="alert" invisible="not evm_overtime">
+                        Jam aktual melebihi Allocated Hours (overtime).
+                    </div>
+                    <group>
+                        <group string="Estimasi Agile">
+                            <field name="task_code"/>
+                            <field name="story_points"/>
+                            <field name="evm_sprint_id"/>
+                            <field name="evm_done_date"/>
+                            <field name="evm_overtime" readonly="1"/>
+                        </group>
+                        <group string="Nilai A-EVM" groups="agile_evm.group_evm_finance">
+                            <field name="evm_planned_cost"/>
+                            <field name="evm_earned_value"/>
+                            <field name="evm_actual_cost"/>
+                        </group>
+                    </group>
+                    <field name="evm_plan_line_ids" groups="agile_evm.group_evm_finance">
+                        <list editable="bottom">
+                            <field name="job_id"/>
+                            <field name="planned_hours" sum="Total Jam"/>
+                            <field name="planned_cost" sum="Total Anggaran"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================ Laporan A-EVM per Sprint ============================ -->
+    <record id="view_evm_sprint_report_list" model="ir.ui.view">
+        <field name="name">agile.evm.sprint.report.list</field>
+        <field name="model">agile.evm.sprint.report</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="project_id"/>
+                <field name="sprint_id"/>
+                <field name="date_end"/>
+                <field name="planned_value"/>
+                <field name="earned_value"/>
+                <field name="actual_cost"/>
+                <field name="schedule_variance"/>
+                <field name="cost_variance"/>
+                <field name="spi"/>
+                <field name="cpi"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_evm_sprint_report_graph" model="ir.ui.view">
+        <field name="name">agile.evm.sprint.report.graph</field>
+        <field name="model">agile.evm.sprint.report</field>
+        <field name="arch" type="xml">
+            <graph string="Actual Cost kumulatif per Sprint" type="line">
+                <field name="sprint_id"/>
+                <field name="actual_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_evm_sprint_report_search" model="ir.ui.view">
+        <field name="name">agile.evm.sprint.report.search</field>
+        <field name="model">agile.evm.sprint.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="sprint_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_evm_sprint_report" model="ir.actions.act_window">
+        <field name="name">Laporan A-EVM per Sprint</field>
+        <field name="res_model">agile.evm.sprint.report</field>
+        <field name="view_mode">list,graph</field>
+    </record>
+
+    <!-- ============================ Rekap Kapasitas ============================ -->
+    <record id="view_evm_capacity_report_list" model="ir.ui.view">
+        <field name="name">agile.evm.capacity.report.list</field>
+        <field name="model">agile.evm.capacity.report</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="over_allocated">
+                <field name="project_id"/>
+                <field name="sprint_id"/>
+                <field name="job_id"/>
+                <field name="planned_hours"/>
+                <field name="logged_hours"/>
+                <field name="capacity_hours"/>
+                <field name="over_allocated"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_evm_capacity_report_pivot" model="ir.ui.view">
+        <field name="name">agile.evm.capacity.report.pivot</field>
+        <field name="model">agile.evm.capacity.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Jam alokasi vs jam tercatat per peran">
+                <field name="job_id" type="row"/>
+                <field name="sprint_id" type="col"/>
+                <field name="planned_hours" type="measure"/>
+                <field name="logged_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_evm_capacity_report_search" model="ir.ui.view">
+        <field name="name">agile.evm.capacity.report.search</field>
+        <field name="model">agile.evm.capacity.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="sprint_id"/>
+                <field name="job_id"/>
+                <filter name="over_allocated" string="Over-allocation" domain="[('over_allocated', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_evm_capacity_report" model="ir.actions.act_window">
+        <field name="name">Rekap Kapasitas per Peran</field>
+        <field name="res_model">agile.evm.capacity.report</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+
+    <!-- ============================ Menu ============================ -->
+    <menuitem id="menu_agile_evm_root" name="Agile-EVM" parent="project.menu_main_pm"
+              sequence="90" groups="agile_evm.group_evm_finance"/>
+    <menuitem id="menu_evm_sprint_report" name="Laporan A-EVM per Sprint" parent="menu_agile_evm_root"
+              action="action_evm_sprint_report" sequence="10"/>
+    <menuitem id="menu_evm_capacity_report" name="Rekap Kapasitas per Peran" parent="menu_agile_evm_root"
+              action="action_evm_capacity_report" sequence="20"/>
+    <menuitem id="menu_evm_sprint" name="Sprint" parent="menu_agile_evm_root"
+              action="action_evm_sprint" sequence="30" groups="agile_evm.group_evm_manager"/>
+</odoo>

@@ -1,0 +1,9 @@
+code,name,sprint,story_points,assignees,done_sprint,done_day
+TSK-01,Architecture & API Gateway Setup,1,8,be01@demo.local;devops01@demo.local;qa01@demo.local;sa01@demo.local,1,12
+TSK-02,Core Services Development,1,12,be01@demo.local;devops01@demo.local;qa01@demo.local;sa01@demo.local,1,12
+TSK-03,OAuth2 Authentication & Authorization,2,8,be01@demo.local;devops01@demo.local;qa01@demo.local;sa01@demo.local,2,12
+TSK-04,Transaction Database Schema,2,5,be01@demo.local;qa01@demo.local;sa01@demo.local,3,1
+TSK-05,Payment Gateway Integration,3,13,be01@demo.local;be02@demo.local;devops01@demo.local;qa01@demo.local;sa01@demo.local,3,12
+TSK-06,Security Audit & Hardening,3,8,be01@demo.local;devops01@demo.local;qa01@demo.local;sa01@demo.local,3,12
+TSK-07,Mobile App Interface Integration,4,8,be01@demo.local;devops01@demo.local;qa01@demo.local;sa01@demo.local,4,12
+TSK-08,Deployment & Release Pipeline,4,5,be01@demo.local;devops01@demo.local;qa01@demo.local;sa01@demo.local,4,12

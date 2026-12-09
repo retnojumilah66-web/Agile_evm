@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Rasio asumsi simulasi: 1 Story Point = 8 jam kerja -->
+        <record id="param_hours_per_story_point" model="ir.config_parameter">
+            <field name="key">agile_evm.hours_per_story_point</field>
+            <field name="value">8</field>
+        </record>
+    </data>
+</odoo>

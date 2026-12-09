@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_evm_sprint_user,agile.evm.sprint user,model_agile_evm_sprint,base.group_user,1,0,0,0
+access_evm_sprint_manager,agile.evm.sprint manager,model_agile_evm_sprint,agile_evm.group_evm_manager,1,1,1,1
+access_evm_plan_line_finance,agile.evm.plan.line finance,model_agile_evm_plan_line,agile_evm.group_evm_finance,1,0,0,0
+access_evm_plan_line_manager,agile.evm.plan.line manager,model_agile_evm_plan_line,agile_evm.group_evm_manager,1,1,1,1
+access_evm_sprint_report_finance,agile.evm.sprint.report finance,model_agile_evm_sprint_report,agile_evm.group_evm_finance,1,0,0,0
+access_evm_capacity_report_finance,agile.evm.capacity.report finance,model_agile_evm_capacity_report,agile_evm.group_evm_finance,1,0,0,0

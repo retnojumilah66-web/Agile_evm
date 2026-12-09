@@ -1,0 +1,8 @@
+login,name,job,type
+pm01@demo.local,PM-01 Project Manager / Scrum Master,Consultant,pm
+fin01@demo.local,FIN-01 Financial Controller,Financial Controller,fin
+sa01@demo.local,SA-01 Software Architect,Software Architect,dev
+be01@demo.local,BE-01 Backend Developer 1,Backend Developer,dev
+be02@demo.local,BE-02 Backend Developer 2,Backend Developer,dev
+qa01@demo.local,QA-01 QA Engineer,QA Engineer,dev
+devops01@demo.local,DEVOPS-01 DevOps Engineer,DevOps Engineer,dev
